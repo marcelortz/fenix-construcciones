@@ -3,6 +3,13 @@
     "graphify": {
       "url": "https://api.graphify.com/mcp",
       "type": "http"
+    },
+    "chrome-devtools": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "a=(--isolated --no-usage-statistics --no-performance-crux); [ -x /opt/pw-browsers/chromium ] && a+=(--headless --executablePath=/opt/pw-browsers/chromium --chromeArg=--no-sandbox); exec npx -y chrome-devtools-mcp@1.17.0 \"${a[@]}\""
+      ]
     }
   }
 }
