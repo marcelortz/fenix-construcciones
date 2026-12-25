@@ -34,7 +34,7 @@ const WHATSAPP_URL = `https://wa.me/593999148247?text=${encodeURIComponent(
 // `relative`.
 function RenderTag({ posicion = 'bottom-2 right-2' }: { posicion?: string }) {
   return (
-    <span className={`pointer-events-none absolute ${posicion} rounded bg-slate-950/75 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-slate-200 backdrop-blur-sm`}>
+    <span className={`pointer-events-none absolute ${posicion} rounded bg-slate-950/75 px-2 py-0.5 text-xs font-medium uppercase tracking-wide text-slate-200 backdrop-blur-sm`}>
       Render ilustrativo
     </span>
   );
@@ -67,6 +67,7 @@ export default function Home() {
         </OpenLeadModalButton>
       </nav>
 
+      <main>
       {/* Fachada: primera imagen de la página. Se muestra entera, nítida y sin
           capa encima: es el render del proyecto y la base de la propuesta
           comercial. La caja es cuadrada como la foto y como mucho ocupa el
@@ -89,7 +90,7 @@ export default function Home() {
           />
           <RenderTag posicion="top-2 left-2 hidden md:block" />
         </div>
-        <p className="md:hidden mt-1.5 text-center text-[11px] leading-none text-slate-400">Render ilustrativo</p>
+        <p className="md:hidden mt-1.5 text-center text-xs leading-none text-slate-400">Render ilustrativo</p>
       </section>
 
       {/* Hero: titular y llamadas a la acción sobre fondo sólido. */}
@@ -127,7 +128,7 @@ export default function Home() {
               </span>
               Estado de Obra Actual
             </div>
-            <h3 className="text-xl font-bold mb-4">Centros Médicos & Farmacia</h3>
+            <h2 className="text-xl font-bold mb-4">Centros Médicos & Farmacia</h2>
             <p className="text-sm text-slate-400 mb-6">Proyecto integral en desarrollo en el sector de Carapungo bajo normativa sanitaria y municipal de Quito.</p>
             <div className="space-y-3 font-mono text-xs">
               <div className="flex justify-between border-b border-slate-800 pb-2">
@@ -290,14 +291,11 @@ export default function Home() {
           </div>
 
           <div className="md:grid md:grid-cols-5 md:gap-6 space-y-6 md:space-y-0">
-            {/* Mapa esquemático (SVG): toda la tarjeta es un enlace a Google Maps */}
-            <a
-              href={MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Ver la ruta en Google Maps (se abre en una pestaña nueva)"
-              className="group block md:col-span-3 rounded-xl overflow-hidden border border-slate-700 hover:border-amber-500/60 transition bg-slate-100"
-            >
+            {/* Mapa esquemático (SVG): toda la tarjeta lleva a Google Maps. El enlace
+                va encima del dibujo, sin envolverlo, para que su nombre accesible sea
+                claro y la descripción del mapa se pueda leer aparte. Los textos son
+                más grandes en pantallas pequeñas, donde el SVG se reduce. */}
+            <div className="group relative self-start md:col-span-3 rounded-xl overflow-hidden border border-slate-700 hover:border-amber-500/60 transition bg-slate-100">
               <svg
                 viewBox="0 0 600 380"
                 role="img"
@@ -323,22 +321,29 @@ export default function Home() {
                   fill="none"
                 />
                 {/* Nombres de las calles */}
-                <g fontFamily="sans-serif" fontWeight="700" fontSize="13" fill="#475569" textAnchor="middle">
-                  <text x="270" y="102" transform="rotate(2 270 102)">FRANCISCO ROBLES</text>
-                  <text x="105" y="328" transform="rotate(-25 105 328)">AV. SIMÓN BOLÍVAR</text>
-                  <text x="130" y="68" textAnchor="start">FLAVIO ALFARO</text>
+                <g fontFamily="sans-serif" fontWeight="700" fill="#475569" className="text-[22px] lg:text-[14px]">
+                  <text x="270" y="100" textAnchor="middle" transform="rotate(2 270 100)">FRANCISCO ROBLES</text>
+                  <text x="70" y="368">AV. SIMÓN BOLÍVAR</text>
+                  <text x="112" y="62">FLAVIO ALFARO</text>
                 </g>
                 {/* Punto A: CC El Portal */}
                 <circle cx="205" cy="262" r="16" fill="#0f2747" />
                 <text x="205" y="268" textAnchor="middle" fontFamily="sans-serif" fontWeight="700" fontSize="16" fill="#fff">A</text>
-                <text x="228" y="230" fontFamily="sans-serif" fontWeight="800" fontSize="17" fill="#0f2747">CC EL PORTAL</text>
-                <text x="228" y="248" fontFamily="sans-serif" fontSize="12" fill="#64748b">Punto de partida</text>
+                <text x="228" y="222" fontFamily="sans-serif" fontWeight="800" className="text-[26px] lg:text-[17px]" fill="#0f2747">CC EL PORTAL</text>
+                <text x="228" y="246" fontFamily="sans-serif" className="text-[20px] lg:text-[13px]" fill="#475569">Punto de partida</text>
                 {/* Punto B: Farmacia */}
                 <circle cx="92" cy="108" r="16" fill="#d9a520" />
                 <text x="92" y="114" textAnchor="middle" fontFamily="sans-serif" fontWeight="700" fontSize="16" fill="#0f2747">B</text>
-                <text x="116" y="150" fontFamily="sans-serif" fontWeight="800" fontSize="17" fill="#0f2747">FARMACIA</text>
+                <text x="116" y="160" fontFamily="sans-serif" fontWeight="800" className="text-[26px] lg:text-[17px]" fill="#0f2747">FARMACIA</text>
               </svg>
-            </a>
+              <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ver la ruta en Google Maps (se abre en una pestaña nueva)"
+                className="absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-amber-500"
+              />
+            </div>
 
             <div className="md:col-span-2 space-y-6">
               <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-5">
@@ -377,7 +382,7 @@ export default function Home() {
                 >
                   Abrir ruta en Google Maps
                 </a>
-                <p className="text-slate-500 text-xs mt-3">
+                <p className="text-slate-400 text-xs mt-3">
                   Ruta esquemática. Te recomendamos verificarla en Google Maps o Waze.
                 </p>
               </div>
@@ -402,7 +407,7 @@ export default function Home() {
             </OpenLeadModalButton>
           </div>
           <div className="pt-2">
-            <p className="text-slate-500 text-xs mb-3">¿Prefieres escribirnos directamente?</p>
+            <p className="text-slate-400 text-xs mb-3">¿Prefieres escribirnos directamente?</p>
             <a
               href={WHATSAPP_URL}
               target="_blank"
@@ -422,15 +427,17 @@ export default function Home() {
   {/* Sección Código QR */}
       <div className="flex flex-col items-center justify-center my-10">
         <div className="bg-white p-4 rounded-2xl shadow-xl flex flex-col items-center">
-          <QRCodeSVG value={siteUrl} size={160} className="rounded-lg" />
+          <QRCodeSVG value={siteUrl} title="Código QR que abre corporacionfenix.com" size={160} className="rounded-lg" />
           <span className="text-xs text-slate-800 font-bold mt-3">
             Visita corporacionfenix.com
           </span>
         </div>
       </div>
 
+      </main>
+
    {/* Footer */}
-      <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-400">
         © {new Date().getFullYear()} Fénix Construcciones. Todos los derechos reservados.
       </footer>
       </LeadModalProvider>
