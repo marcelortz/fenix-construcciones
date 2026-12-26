@@ -11,6 +11,13 @@
         "a=(--isolated --no-usage-statistics --no-performance-crux); [ -x /opt/pw-browsers/chromium ] && a+=(--headless --executablePath=/opt/pw-browsers/chromium --chromeArg=--no-sandbox); exec npx -y chrome-devtools-mcp@1.17.0 \"${a[@]}\""
       ]
     },
+    "playwright": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "a=(--isolated); [ -x /opt/pw-browsers/chromium ] && a+=(--headless --executable-path=/opt/pw-browsers/chromium --no-sandbox); exec npx -y @playwright/mcp@0.0.88 \"${a[@]}\""
+      ]
+    },
     "context7": {
       "type": "http",
       "url": "https://mcp.context7.com/mcp"
